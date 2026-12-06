@@ -1,47 +1,34 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://www.automationexercise.com/');
-
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Automation Exercise/);
-});
-
 test.only('Test Case 1: Register User', async ({ page }) => {
+  const username = 'KathyPhan';
+  const password = 'PW123456';
+  const email = 'kathyphan'+ new Date().getTime() +'@gmail.com';
+
   await page.goto('https://www.automationexercise.com/');
- // Expect a title to have a substring.
+
+  if (await page.getByRole('button', { name: 'Consent' }).isVisible()) {
+   await page.getByRole('button', { name: 'Consent' }).click();}
+
   await expect(page).toHaveTitle(/Automation Exercise/);
-
-  /*
-  // Wait for the page to load completely
-  const signupLink = page.getByRole('link', {
-  name: 'Signup / Login',
-  exact: true,
-});
-
-await expect(signupLink).toBeVisible();
-await signupLink.click();
-await expect(
-  page.getByRole('heading', { name: 'New User Signup!' })
-).toBeVisible();
-*/
-
-  await page.goto('https://www.automationexercise.com/login');
-  await page.getByRole('button', { name: 'Consent' }).click();
+  await page.locator(':text("Signup / Login")').click();
 
   await expect(
     page.getByRole('heading', { name: 'New User Signup!' })
   ).toBeVisible();
 
- // await page.getByRole('link', { name: 'Signup / Login' }).click();
- // await page.getByRole('heading', { name: 'New User Signup!' }).click();
   await page.locator('[name="name"]').fill('KathyPhan');
-  await page.locator('form[action="/signup"] [name="email"]').fill('kathyphan'+ new Date().getTime() +'@gmail.com');
+  await page.locator('form[action="/signup"] [name="email"]').fill(email);
   await page.locator('form[action="/signup"] button[type="submit"]').click();
+
+    await expect(
+    page.locator('b:has-text("ENTER ACCOUNT INFORMATION")')
+  ).toBeVisible();
+
+
   await page.locator('#id_gender2').check();
-  await page.locator('#password').fill('PW123456');
-  
-  await page.locator('div').filter({ hasText: 'Enter Account Information' }).nth(1).click();
+  await page.locator('#password').fill(password);
+
   await page.locator('#days').selectOption('12');
   await page.locator('#months').selectOption('7');
   await page.locator('#years').selectOption('2010');
@@ -60,35 +47,24 @@ await expect(
   await page.getByRole('link', { name: 'Continue' }).click();
   
   await page.goto('https://www.automationexercise.com/');
-  //await page.locator('iframe[name="aswift_2"]').contentFrame().getByRole('button', { name: 'Close ad' }).click();
+   if (await page.getByRole('button', { name: 'Consent' }).isVisible()) {
+   await page.getByRole('button', { name: 'Consent' }).click();}
+  
 await expect(
-  page.getByText('Logged in as KathyPhan', { exact: true })
+ 
+  page.locator('xpath=(//ul[@class=\'nav navbar-nav\']//a)[10]').getByText(' Logged in as '+ username, { exact: true })
 ).toBeVisible();
 
-//  await page.getByRole('button', { name: 'Consent' }).click();
+  const deleteAccountLink = page.locator('//a[normalize-space(text())=\'Delete Account\']');
+  await expect(deleteAccountLink).toBeVisible();
+  await deleteAccountLink.click();
 
-//await page.getByRole('link', { name: 'Delete Account' }).click();
-/*
-await expect(
-  page.getByRole('heading', { name: 'Account Deleted!', exact: true })
-).toBeVisible();
-
-await page.getByRole('link', { name: 'Continue', exact: true }).click();
-
-*
-  /*
-await page.goto('https://www.automationexercise.com/');
-
-await Promise.all([
-  page.waitForURL(/\/delete_account$/, { timeout: 15_000 }),
-  page.getByRole('link', { name: 'Delete Account', exact: true }).click(),
-]);
+await page.goto('https://www.automationexercise.com/delete_account');
 
 await expect(
   page.locator('[data-qa="account-deleted"]')
 ).toBeVisible();
 
 await page.getByRole('link', { name: 'Continue', exact: true }).click();
-*/
 
 });
