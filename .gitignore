@@ -26,3 +26,5 @@ debug-page.html
 .playwright-mcp
 
 /download
+.DS_Store
+.DS_Store
