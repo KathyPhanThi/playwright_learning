@@ -107,7 +107,7 @@ git push origin main
 Use a descriptive branch name, e.g. `<your-name>` or `<your-name>-exercise`:
 
 ```bash
-git checkout -b diendoan
+git checkout -b quyentran
 ```
 
 ### Step 6: Create your folder
@@ -115,29 +115,29 @@ git checkout -b diendoan
 If you don't already have a personal folder in the repo, create one for yourself at the root:
 
 ```bash
-mkdir diendoan
+mkdir quyentran
 ```
 
-Do your exercises inside `diendoan/`.
+Do your exercises inside `quyentran/`.
 
 ### Step 7: Commit your changes
 
 ```bash
-git add diendoan
-git commit -m "Add Dien's exercise"
+git add quyentran
+git commit -m "Add Quyen's exercise"
 ```
 
 ### Step 8: Push your branch to your fork
 
 ```bash
-git push origin diendoan
+git push origin quyentran
 ```
 
 ### Step 9: Create a Pull Request
 
 1. Go to your fork on GitHub.
 2. You'll see a prompt to create a Pull Request (PR) for your recently pushed branch — click **Compare & pull request**.
-3. Make sure the PR base repository is `doandien015/playwright_learning` (base: `main`) and the head repository is your fork (compare: `<your-name>`).
+3. Make sure the PR base repository is `doandien015/playwright_learning` (base: `diendoan`) and the head repository is your fork (compare: `<your-name>`).
 4. Fill in a clear title and description of what you did.
 5. Submit the PR for review.
 6. Once approved, it will be merged into `main` by a maintainer.
