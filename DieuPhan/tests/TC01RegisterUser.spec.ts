@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('Test Case 1: Register User', async ({ page }) => {
+test('Test Case 1: Register User', async ({ page }) => {
   const username = 'KathyPhan';
   const password = 'PW123456';
   const email = 'kathyphan'+ new Date().getTime() +'@gmail.com';
