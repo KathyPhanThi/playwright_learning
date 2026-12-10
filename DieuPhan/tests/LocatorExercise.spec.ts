@@ -6,7 +6,7 @@ import { LoginPage } from '../pageobjects/LoginPage';
 
 dotenv.config({ path: path.resolve(__dirname, '../utils/.env.example') });
 
-test.only('Locator Exercises', async ({ page }) => {
+test('Locator Exercises', async ({ page }) => {
 
   const loginPage = new LoginPage(page);
 
