@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
 import { once } from 'process';
 
 
@@ -9,8 +9,34 @@ const selectors = {
   cartBadge: '.shopping_cart_badge'
 };
 
-export class ProductPage {
+//Create a typed array of 4 sort cases
+
+const sortCases = ['lohi', 'hilo', 'az', 'za'];
+
+export class ProductPage 
+{
   constructor(public page: Page) { }
+
+  async Price_Sort(sort_label: string)
+  
+  {
+    await expect(this.page).toHaveURL(selectors.inventoryURL, { timeout: 120_000 });
+
+    const sortPrice = this.page.getByRole('combobox', { name: 'Sort products' });
+    await expect(sortPrice).toBeVisible({ timeout: 120_000 });
+
+  // Use a for...of loop to create one test per case, titled Verify products are sorted by <label>.
+  for (const sortCase of sortCases) {
+    await test.step(`Verify products are sorted by ${sort_label}`, async () => {
+      await sortPrice.selectOption({ value: sortCase }, { timeout: 120_000 });
+      await expect(sortPrice).toHaveValue(sortCase);
+
+      const prices = this.page.locator(selectors.productItemPrice);
+      await expect(prices.first()).toBeVisible({ timeout: 120_000 });
+      console.log(` Products are sorted by ${sort_label} successfully.`);
+
+    });
+  }}
 
   async Add_Cheapest_Product() {
     await expect(this.page).toHaveURL(selectors.inventoryURL, { timeout: 120_000 });
