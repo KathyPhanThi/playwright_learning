@@ -17,16 +17,22 @@ test('end to end order', async ({ page }) => {
   await addToCart(page, 'Sauce Labs Backpack');
   await addToCart(page, 'Sauce Labs Bike Light');
 
+  // Check that the shopping cart link has the correct accessible name using CSS selector
+  await expect(page.locator('[data-test="shopping-cart-link"]')).toHaveAccessibleName('Cart, 2 items');
+  // await expect(page.getByTestId('shopping-cart-link')).toHaveAccessibleName('Cart, 2 items');
 
-  await expect(page.getByTestId('shopping-cart-link')).toHaveAccessibleName('Cart, 2 items');
-
-
-  await page.getByTestId('shopping-cart-link').click();
+  // Check that can click on the shopping cart link and navigate to the cart page using XPath selector
+  await page.locator('xpath=//*[@id="shopping_cart_container"]/a').click();
+  // await page.getByTestId('shopping-cart-link').click();
   await expect(page).toHaveURL(/.*cart.html/);
 
+  // Using different type of xpath selector to check that the items are in the cart
+  await expect(page.locator('xpath=/html/body/div/div/div/div/div/div[1]/div[3]/div[2]/a/div').filter({ hasText: 'Sauce Labs Backpack' })).toBeVisible();
+  await expect(page.locator('xpath=/html/body/div/div/div/div/div/div[1]/div[4]/div[2]/a/div').filter({ hasText: 'Sauce Labs Bike Light' })).toBeVisible();
 
-  await expect(page.getByTestId('inventory-item-name').nth(0).filter({ hasText: 'Sauce Labs Backpack' })).toBeVisible();
-  await expect(page.getByTestId('inventory-item-name').nth(1).filter({ hasText: 'Sauce Labs Bike Light' })).toBeVisible();
+  // Another wait for using locator with nth()
+  // await expect(page.locator('xpath=//div[@data-test="inventory-item-name"]').nth(0).filter({ hasText: 'Sauce Labs Backpack' })).toBeVisible();
+  //await expect(page.locator('xpath=//div[@data-test="inventory-item-name"]').nth(1).filter({ hasText: 'Sauce Labs Bike Light' })).toBeVisible();
 
 
   await page.getByRole('button', { name: 'Checkout' }).click();
