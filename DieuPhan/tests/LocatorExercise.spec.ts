@@ -27,6 +27,7 @@ test('Test B: The Internet tour', async ({ page }) => {
   test.setTimeout(180_000);
 
   const internettourpage = new InternetTourPage(page);
+
   await internettourpage.Test_Dynamic_Controls();
   await internettourpage.Nested_Frames();
   await internettourpage.Javascript_Alerts();

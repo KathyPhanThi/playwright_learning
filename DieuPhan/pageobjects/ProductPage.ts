@@ -35,10 +35,34 @@ export class ProductPage
       await expect(prices.first()).toBeVisible({ timeout: 120_000 });
       console.log(` Products are sorted by ${sort_label} successfully.`);
 
-    });
-  }}
+      // Additional verification logic can be added here to check the actual order of products based on the selected sort option.
+//read all prices with allTextContents(), for prices, turn $29.99 into the number 29.99 , compare with a sorted copy of the same list
 
-  async Add_Cheapest_Product() {
+await this.page.locator(selectors.productItemPrice).allTextContents().then((prices) => {
+  const priceNumbers = prices.map(price => parseFloat(price.replace('$', '')));
+  const sortedPrices = [...priceNumbers].sort((a, b) => a - b);
+
+  if (sortCase === 'lohi') 
+    {
+    expect(priceNumbers).toEqual(sortedPrices);
+  } 
+  else if (sortCase === 'hilo') {
+    expect(priceNumbers).toEqual(sortedPrices.reverse());
+  } 
+  else if (sortCase === 'az') {
+    // Implement logic for A to Z sorting verification if needed
+  } 
+  else if (sortCase === 'za') {
+    // Implement logic for Z to A sorting verification if needed
+  }
+  
+  });
+   
+    });
+  }
+}
+
+async Add_Cheapest_Product() {
     await expect(this.page).toHaveURL(selectors.inventoryURL, { timeout: 120_000 });
 
     const sortPrice = this.page.getByRole('combobox', { name: 'Sort products' });
